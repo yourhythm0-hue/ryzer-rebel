@@ -1,0 +1,145 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Ryzer Rebel AI</title>
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;background:#090710;color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ padding:20px;background:#100c1d;
+ border-bottom:1px solid #34204d;
+ display:flex;align-items:center;gap:12px;
+}
+.logo{
+ width:45px;height:45px;border-radius:14px;
+ background:linear-gradient(135deg,#a855f7,#4c1d95);
+ display:grid;place-items:center;font-weight:bold;
+ font-size:19px;
+}
+header h2{margin:0;font-size:19px}
+header small{color:#b99bd7}
+main{max-width:650px;margin:auto;padding:18px}
+.welcome{text-align:center;margin:35px 0}
+.welcome h1{font-size:27px;color:#c084fc}
+.welcome p{color:#aaa}
+#chat{padding-bottom:15px}
+.msg{
+ padding:13px 15px;border-radius:16px;
+ margin:12px 0;line-height:1.5;
+ white-space:pre-wrap;overflow-wrap:anywhere;
+}
+.bot{background:#1b1429;border:1px solid #392453}
+.user{background:#6332a0;margin-left:35px}
+#suggestions{display:flex;flex-wrap:wrap;gap:8px;margin:15px 0}
+.suggestion{
+ background:#21152f;color:#d9b8ff;
+ border:1px solid #7041a0;border-radius:20px;
+ padding:10px 13px;cursor:pointer;
+}
+.inputbox{
+ display:flex;gap:8px;background:#171020;
+ border:1px solid #67418b;border-radius:16px;
+ padding:9px;position:sticky;bottom:8px;
+}
+input{
+ flex:1;min-width:0;background:transparent;
+ color:white;border:0;outline:none;font-size:16px;
+}
+button{cursor:pointer}
+#send{
+ background:#923ce0;color:white;border:0;
+ border-radius:12px;padding:12px 16px;
+}
+footer{text-align:center;color:#777;font-size:12px;margin:25px}
+</style>
+</head>
+<body>
+<header>
+ <div class="logo">AZD</div>
+ <div>
+  <h2>RYZER REBEL</h2>
+  <small>● Your friendly AI companion</small>
+ </div>
+</header>
+<main>
+ <section class="welcome">
+  <h1>Hey Rebel! 💜</h1>
+  <p>Your ideas. Your conversations. Your world.</p>
+ </section>
+ <div id="chat">
+  <div class="msg bot">
+   Heyyy! I'm Ryzer Rebel. 😎💜
+
+   What are we talking about today?
+  </div>
+ </div>
+ <b style="color:#c084fc">Explore a topic</b>
+ <div id="suggestions"></div>
+ <div class="inputbox">
+  <input id="message" placeholder="Talk to Ryzer Rebel..."
+   autocomplete="off">
+  <button id="send">Send ➤</button>
+ </div>
+ <footer>RYZER REBEL • Created with AZD 💜</footer>
+</main>
+<script>
+const chat=document.getElementById("chat");
+const input=document.getElementById("message");
+const suggestions=document.getElementById("suggestions");
+
+function showSuggestions(topic){
+ const t=topic.toLowerCase();
+ let ideas;
+ if(t.includes("music")||t.includes("song"))
+  ideas=["Make a beat","Write song lyrics","Discover music"];
+ else if(t.includes("code")||t.includes("ai"))
+  ideas=["Learn coding","Build an AI app","Explore technology"];
+ else if(t.includes("game"))
+  ideas=["Game ideas","Build a game","Gaming tips"];
+ else if(t.includes("study")||t.includes("school"))
+  ideas=["Study tips","Learn mathematics","Quiz me"];
+ else
+  ideas=["Tell me something interesting","Give me ideas","Let's explore this topic"];
+ suggestions.innerHTML="";
+ ideas.forEach(x=>{
+  const b=document.createElement("button");
+  b.className="suggestion";
+  b.textContent=x;
+  b.onclick=()=>sendMessage(x);
+  suggestions.appendChild(b);
+ });
+}
+
+function addMessage(text,who){
+ const div=document.createElement("div");
+ div.className="msg "+who;
+ div.textContent=text;
+ chat.appendChild(div);
+}
+
+function sendMessage(text){
+ text=(text||input.value).trim();
+ if(!text)return;
+ addMessage(text,"user");
+ input.value="";
+ showSuggestions(text);
+ addMessage(
+  "I love that topic! 💜 I'm currently in demo mode. My real AI brain still needs to be connected. But we can keep designing and building together!",
+  "bot"
+ );
+}
+
+document.getElementById("send").onclick=()=>sendMessage();
+input.addEventListener("keydown",e=>{
+ if(e.key==="Enter")sendMessage();
+});
+showSuggestions("welcome");
+</script>
+</body>
+</html>
